@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Log a meal · Craving Index{% endblock %}
+{% block content %}
+<h1>Log a meal</h1>
+<form method="post" action="/log" class="card form">
+  <label>Venue name
+    <input name="venue_name" list="venue-list" required maxlength="200" value="{{ values.venue_name }}">
+  </label>
+  <datalist id="venue-list">
+    {% for name in venue_names %}<option value="{{ name }}"></option>{% endfor %}
+  </datalist>
+
+  <label>Area
+    <input name="area" list="area-list" required maxlength="200" value="{{ values.area }}">
+  </label>
+  <datalist id="area-list">
+    {% for name in area_names %}<option value="{{ name }}"></option>{% endfor %}
+  </datalist>
+
+  <label>Dish name
+    <input name="dish_name" list="dish-list" required maxlength="200" value="{{ values.dish_name }}">
+  </label>
+  <datalist id="dish-list">
+    {% for name in dish_names %}<option value="{{ name }}"></option>{% endfor %}
+  </datalist>
+
+  <label>Amount paid (rupees)
+    <input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" max="100000" required value="{{ values.amount }}">
+  </label>
+
+  <label>Date
+    <input name="meal_date" type="date" max="{{ today }}" required value="{{ values.meal_date }}">
+  </label>
+
+  <label>Rating (optional)
+    <select name="rating">
+      <option value="">No rating</option>
+      {% for r in range(1, 6) %}
+      <option value="{{ r }}" {% if values.rating == r|string %}selected{% endif %}>{{ r }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Note (optional)
+    <input name="note" maxlength="200" value="{{ values.note }}">
+  </label>
+
+  <details class="location">
+    <summary>Venue location (optional)</summary>
+    <label>Latitude
+      <input name="latitude" inputmode="decimal" value="{{ values.latitude }}" placeholder="for example 12.9716">
+    </label>
+    <label>Longitude
+      <input name="longitude" inputmode="decimal" value="{{ values.longitude }}" placeholder="for example 77.5946">
+    </label>
+  </details>
+
+  <button type="submit">Save meal</button>
+</form>
+{% endblock %}

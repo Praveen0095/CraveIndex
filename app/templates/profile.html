@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Profile · Craving Index{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<p class="muted">Home details are used to work out distance from each venue.</p>
+<form method="post" action="/profile" class="card form">
+  <label>Home area
+    <input name="home_area" maxlength="200" value="{{ profile.home_area or '' }}">
+  </label>
+  <label>Home latitude
+    <input name="home_latitude" inputmode="decimal" value="{{ profile.home_latitude if profile.home_latitude is not none else '' }}" placeholder="for example 12.9716">
+  </label>
+  <label>Home longitude
+    <input name="home_longitude" inputmode="decimal" value="{{ profile.home_longitude if profile.home_longitude is not none else '' }}" placeholder="for example 77.5946">
+  </label>
+  <button type="submit">Save home</button>
+</form>
+{% endblock %}

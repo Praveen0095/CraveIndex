@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Log in · Craving Index{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" action="/login" class="card form">
+  <label>Access token
+    <input type="password" name="token" autocomplete="current-password" required autofocus>
+  </label>
+  <button type="submit">Log in</button>
+</form>
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+{% endblock %}

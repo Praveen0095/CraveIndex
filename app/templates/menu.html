@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>What are you craving?</h1>
+<nav class="menu">
+  <a class="menu-button" href="/log">Log a meal</a>
+  <a class="menu-button" href="/places">My places</a>
+  <a class="menu-button" href="/finder">Dish finder</a>
+  <a class="menu-button" href="/review">Review{% if pending_count %} <span class="badge">{{ pending_count }}</span>{% endif %}</a>
+  <a class="menu-button" href="/profile">Profile</a>
+</nav>
+{% endblock %}

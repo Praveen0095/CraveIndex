@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Review · Craving Index{% endblock %}
+{% block content %}
+<h1>Review</h1>
+<p class="muted">Meals proposed through Claude wait here. Save turns one into a meal record. Discard removes it.</p>
+
+{% if not pending %}
+  <p class="card">Nothing waiting for review.</p>
+{% endif %}
+
+{% for p in pending %}
+<article class="card">
+  <h2>{{ p.dish_name }} at {{ p.venue_name }}</h2>
+  <p class="muted">{{ p.area }} · {{ p.amount|rupees }} · {{ p.meal_date|fmt_date }}{% if p.rating %} · {{ p.rating }} of 5{% endif %}</p>
+  {% if p.note %}<p>{{ p.note }}</p>{% endif %}
+  <form method="post" class="form">
+    <label>Latitude (optional)
+      <input name="latitude" inputmode="decimal" value="{{ p.latitude if p.latitude is not none else '' }}">
+    </label>
+    <label>Longitude (optional)
+      <input name="longitude" inputmode="decimal" value="{{ p.longitude if p.longitude is not none else '' }}">
+    </label>
+    <div class="row-actions">
+      <button type="submit" formaction="/review/{{ p.id }}/save">Save</button>
+      <button type="submit" formaction="/review/{{ p.id }}/discard" class="secondary">Discard</button>
+    </div>
+  </form>
+</article>
+{% endfor %}
+{% endblock %}

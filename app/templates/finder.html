@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dish finder · Craving Index{% endblock %}
+{% block content %}
+<h1>Dish finder</h1>
+<form method="get" action="/finder" class="card form">
+  <label>Dish
+    <select name="dish" required>
+      <option value="">Choose a dish</option>
+      {% for name in dishes %}
+      <option value="{{ name }}" {% if name == selected_dish %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>Maximum amount (optional)
+    <input name="max_amount" type="number" inputmode="decimal" step="0.01" min="0.01" value="{{ max_amount }}">
+  </label>
+
+  <label>Maximum distance in km (optional)
+    <input name="max_distance_km" type="number" inputmode="decimal" step="0.1" min="0" value="{{ max_distance_km }}">
+  </label>
+
+  <fieldset class="toggle">
+    <legend>Sort by</legend>
+    {% for mode, label in [("cheapest", "Cheapest"), ("nearest", "Nearest"), ("balanced", "Balanced")] %}
+    <label class="pill">
+      <input type="radio" name="sort" value="{{ mode }}" {% if sort == mode %}checked{% endif %}>
+      <span>{{ label }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+
+  <button type="submit">Find places</button>
+</form>
+
+{% if items is not none %}
+  {% if items %}
+    <h2>Results</h2>
+    {% for item in items %}
+    <article class="card result{% if item.is_best %} best{% endif %}">
+      {% if item.is_best %}<span class="badge">Best pick</span>{% endif %}
+      <h3>{{ item.candidate.venue_name }}</h3>
+      <p class="muted">{{ item.candidate.area }}</p>
+      <dl>
+        <dt>Latest amount paid</dt>
+        <dd>{{ item.candidate.amount|rupees }}</dd>
+        <dt>Distance from home</dt>
+        <dd>
+          {% if item.candidate.distance_km is not none %}
+            {{ "%.1f"|format(item.candidate.distance_km) }} km
+          {% else %}
+            Unknown
+          {% endif %}
+        </dd>
+        <dt>Last visit</dt>
+        <dd>{{ item.candidate.last_visit|fmt_date }}</dd>
+        <dt>Rating</dt>
+        <dd>{% if item.candidate.rating is not none %}{{ item.candidate.rating }} of 5{% else %}Not rated{% endif %}</dd>
+      </dl>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p class="card">No places match these filters.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

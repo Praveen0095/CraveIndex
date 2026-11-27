@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}My places · Craving Index{% endblock %}
+{% block content %}
+<h1>My places</h1>
+{% if not groups %}
+  <p class="card">No places yet. Log a meal to get started.</p>
+{% endif %}
+{% for group in groups %}
+  <section class="area">
+    <h2>{{ group.area }}</h2>
+    {% for venue in group.venues %}
+    <article class="card">
+      <h3>{{ venue.name }}</h3>
+      {% if venue.dishes %}
+      <table class="dishes">
+        <thead>
+          <tr><th>Dish</th><th>Paid</th><th>Last visit</th></tr>
+        </thead>
+        <tbody>
+          {% for dish in venue.dishes %}
+          <tr>
+            <td>{{ dish.name }}</td>
+            <td>
+              {% if dish.lowest_amount == dish.highest_amount %}
+                {{ dish.lowest_amount|rupees }}
+              {% else %}
+                {{ dish.lowest_amount|rupees }} to {{ dish.highest_amount|rupees }}
+              {% endif %}
+            </td>
+            <td>{{ dish.last_visit|fmt_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="muted">No meals logged here yet.</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+{% endfor %}
+{% endblock %}

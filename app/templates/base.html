@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Craving Index{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Craving Index</a>
+    {% block nav %}
+    <form method="post" action="/logout" class="inline">
+      <button type="submit" class="link-button">Log out</button>
+    </form>
+    {% endblock %}
+  </header>
+  <main class="wrap">
+    {% if message %}<p class="notice ok" role="status">{{ message }}</p>{% endif %}
+    {% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
